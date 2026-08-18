@@ -1,0 +1,154 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #0d0221;
+    font-family: "Press Start 2P", monospace;
+    height: 100vh;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: #0ff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* fake CRT scanlines over everything */
+.scanlines {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.25) 0px,
+        rgba(0, 0, 0, 0.25) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    z-index: 10;
+}
+
+button {
+    background-color: #ff00c8;
+    color: #0d0221;
+    cursor: pointer;
+    border: none;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.7em;
+    padding: 10px;
+    box-shadow: 4px 4px 0 #ffe600;
+}
+
+button:active {
+    box-shadow: 1px 1px 0 #ffe600;
+    transform: translate(3px, 3px);
+}
+
+button#new-deck {
+    align-self: flex-start;
+}
+
+button.draw {
+    font-size: 1em;
+    padding: 12px 20px;
+    align-self: stretch;
+    background-color: #ffe600;
+    box-shadow: 4px 4px 0 #ff00c8;
+}
+
+button.draw:active {
+    box-shadow: 1px 1px 0 #ff00c8;
+}
+
+div.card-slot {
+    border: 2px solid #0ff;
+    border-radius: 0;
+    height: 120px;
+    width: calc(120px * 5 / 7);
+    box-shadow: 0 0 10px #0ff, inset 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+div.card-slot:nth-of-type(1) {
+    margin-bottom: 10px;
+}
+
+img.card {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+div.top {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 12px;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+div.top > p {
+    margin: 0;
+    font-size: 0.6em;
+    color: #ffe600;
+}
+
+label#round-picker {
+    font-size: 0.6em;
+    color: #0ff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+select#round-limit {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.7em;
+    background: #0d0221;
+    color: #0ff;
+    border: 2px solid #0ff;
+    padding: 4px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+h2#header {
+    margin: 10px;
+    font-size: 1.4em;
+    text-shadow: 0 0 8px #ff00c8, 0 0 16px #ff00c8;
+}
+
+h2#header.war {
+    animation: blink 0.4s step-start infinite;
+    color: #ff2b2b;
+    text-shadow: 0 0 10px #ff2b2b, 0 0 20px #ff2b2b;
+}
+
+@keyframes blink {
+    50% { opacity: 0.2; }
+}
+
+p#round-tracker {
+    margin: 0 0 10px;
+    font-size: 0.7em;
+    color: #ffe600;
+}
+
+h3 {
+    font-size: 0.8em;
+    text-shadow: 0 0 6px currentColor;
+}
+
+h3#computer-score {
+    color: #ff2b2b;
+}
+
+h3#my-score {
+    color: #39ff14;
+}

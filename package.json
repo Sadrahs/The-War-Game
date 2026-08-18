@@ -1,0 +1,16 @@
+{
+  "name": "war-arcade",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A retro arcade reskin of the classic card game War, with a best-of-N mode.",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vite": "latest"
+  },
+  "devDependencies": {}
+}
